@@ -6,13 +6,11 @@ import '../models/user.dart';
 class UserCard extends StatelessWidget {
   final User user;
   final VoidCallback? onTap;
-  final VoidCallback? onDetail;
 
   const UserCard({
     super.key,
     required this.user,
     this.onTap,
-    this.onDetail,
   });
 
   @override
@@ -44,11 +42,7 @@ class UserCard extends StatelessWidget {
             ),
           ],
         ),
-        trailing: IconButton(
-          icon: const Icon(Icons.chevron_right),
-          tooltip: 'Detail pengguna',
-          onPressed: onDetail,
-        ),
+        trailing: const Icon(Icons.chevron_right),
         onTap: onTap,
       ),
     );

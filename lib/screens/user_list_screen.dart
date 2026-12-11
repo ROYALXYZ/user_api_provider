@@ -221,7 +221,6 @@ class _UserListScreenState extends State<UserListScreen> {
           return UserCard(
             user: user,
             onTap: () => _showUserDetail(user),
-            onDetail: () => _openUserDetail(user),
           );
         },
       ),
@@ -254,7 +253,19 @@ class _UserListScreenState extends State<UserListScreen> {
             const SizedBox(height: 16),
             SizedBox(
               width: double.infinity,
-              child: ElevatedButton(
+              child: ElevatedButton.icon(
+                onPressed: () {
+                  Navigator.pop(context);
+                  _openUserDetail(user);
+                },
+                icon: const Icon(Icons.person_outline),
+                label: const Text('Lihat Detail Lengkap'),
+              ),
+            ),
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton(
                 onPressed: () => Navigator.pop(context),
                 child: const Text('Tutup'),
               ),
